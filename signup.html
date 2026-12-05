@@ -1,0 +1,1019 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sign Up | ALBERTO WATCHES</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+/* BASIC RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, #14251e, transparent 30%),
+        radial-gradient(circle at 90% 80%, #0f2218, transparent 35%),
+        #00130a;
+}
+
+/* NAVBAR */
+
+.navbar {
+    width: 100%;
+    min-height: 90px;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background: #00130a;
+    border-bottom: 1px solid rgba(201, 163, 87, 0.35);
+
+    position: relative;
+    z-index: 10;
+}
+
+/* NAV LOGO */
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #f8edda;
+    text-decoration: none;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.nav-logo i {
+    color: #c9a357;
+    font-size: 25px;
+}
+
+/* NAV LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+
+    list-style: none;
+}
+
+.nav-links a {
+    color: #e8ddc8;
+    text-decoration: none;
+
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #c9a357;
+}
+
+/* NAV BUTTONS */
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+
+    padding: 11px 20px;
+    border-radius: 6px;
+
+    transition: 0.3s;
+}
+
+.nav-login {
+    color: #e8ddc8;
+    border: 1px solid #c9a357;
+}
+
+.nav-login:hover {
+    background: rgba(201, 163, 87, 0.12);
+}
+
+.nav-signup {
+    background: #c9a357;
+    color: #00130a;
+    border: 1px solid #c9a357;
+}
+
+.nav-signup:hover {
+    background: #e2c27d;
+}
+
+/* MAIN WRAPPER */
+
+.signup-wrapper {
+    width: 90%;
+    max-width: 1320px;
+    min-height: 900px;
+
+    margin: 35px auto;
+
+    display: grid;
+    grid-template-columns: 44% 56%;
+
+    background: #f8edda;
+    border: 2px solid #e5d2a4;
+    border-radius: 40px;
+    overflow: hidden;
+
+    box-shadow: 0 30px 80px rgba(0,0,0,.45);
+}
+
+/* LEFT IMAGE PANEL */
+
+.signup-image {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(0, 32, 18, .12),
+            rgba(0, 25, 15, .20)
+        ),
+        url("./image/images\ \(3\).jfif");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    text-align: center;
+    padding: 60px 30px;
+
+    color: #fff9e9;
+}
+
+/* LEFT BRANDING */
+
+.image-content {
+    position: relative;
+    z-index: 3;
+    margin-top: 10px;
+}
+
+.crown {
+    color: #d4ad58;
+    font-size: 40px;
+    margin-bottom: 18px;
+}
+
+.image-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 55px;
+    letter-spacing: 7px;
+    line-height: 1.1;
+}
+
+.image-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    letter-spacing: 5px;
+    margin-top: 5px;
+}
+
+.gold-line {
+    width: 320px;
+    max-width: 100%;
+    height: 1px;
+
+    background: #c8a24c;
+    margin: 25px auto;
+}
+
+.image-content p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 27px;
+    line-height: 1.4;
+
+    color: #f6e7c5;
+}
+
+/* BOTTOM GOLD DESIGN */
+
+.signup-image::after {
+    content: "";
+    position: absolute;
+    left: -15%;
+    bottom: -45px;
+
+    width: 130%;
+    height: 120px;
+
+    background: #c8a24c;
+    transform: rotate(-7deg);
+
+    z-index: 1;
+}
+
+.signup-image::before {
+    content: "";
+    position: absolute;
+    left: -15%;
+    bottom: -65px;
+
+    width: 130%;
+    height: 120px;
+
+    background: #003e24;
+    transform: rotate(-7deg);
+
+    z-index: 2;
+}
+
+/* RIGHT SIGNUP PANEL */
+
+.signup-content {
+    position: relative;
+    overflow: hidden;
+
+    padding: 45px 65px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #fff8eb, #f2e1c4);
+}
+
+/* DECORATIVE CORNERS */
+
+.signup-content::before {
+    content: "";
+    position: absolute;
+    top: -95px;
+    right: -140px;
+
+    width: 470px;
+    height: 230px;
+
+    background: #003c23;
+    border-radius: 0 0 0 100%;
+    border-bottom: 10px solid #c9a357;
+
+    z-index: 0;
+}
+
+.signup-content::after {
+    content: "";
+    position: absolute;
+    bottom: -90px;
+    left: -100px;
+
+    width: 400px;
+    height: 180px;
+
+    background: #004027;
+    border-radius: 0 100% 0 0;
+    border-top: 10px solid #c9a357;
+
+    z-index: 0;
+}
+
+.signup-content > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* LOGO */
+
+.brand-crown {
+    text-align: center;
+    color: #bd9445;
+    font-size: 38px;
+    margin-bottom: 5px;
+}
+
+.logo {
+    text-align: center;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+
+    color: #003c23;
+    margin-bottom: 12px;
+}
+
+.logo span {
+    color: #bd9445;
+}
+
+/* SUBTITLE */
+
+.subtitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    color: #234c35;
+    font-size: 14px;
+    letter-spacing: 7px;
+
+    margin-bottom: 28px;
+}
+
+.subtitle::before,
+.subtitle::after {
+    content: "";
+    width: 100px;
+    height: 1px;
+    background: #bd9445;
+}
+
+/* HEADING */
+
+.signup-content h2 {
+    text-align: center;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 45px;
+
+    color: #003c23;
+    margin-bottom: 8px;
+}
+
+.description {
+    text-align: center;
+    color: #365c44;
+
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+/* FORM GROUP */
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+
+    color: #163d29;
+    font-size: 15px;
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+/* INPUT BOX */
+
+.input-box {
+    position: relative;
+}
+
+.input-box > i {
+    position: absolute;
+    top: 50%;
+    left: 20px;
+
+    transform: translateY(-50%);
+
+    color: #00452a;
+    font-size: 18px;
+}
+
+.input-box input {
+    width: 100%;
+    height: 55px;
+
+    padding: 12px 55px;
+
+    border: 1.5px solid #c2a16a;
+    border-radius: 12px;
+
+    background: #fffaf1;
+    color: #173d29;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+
+    outline: none;
+    transition: .3s;
+}
+
+.input-box input:focus {
+    border-color: #174a32;
+    box-shadow: 0 0 0 4px rgba(23, 74, 50, .12);
+}
+
+.input-box input::placeholder {
+    color: #898980;
+}
+
+/* PASSWORD TOGGLE */
+
+.toggle {
+    position: absolute;
+    right: 17px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border: none;
+    background: transparent;
+    color: #174a32;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+/* TERMS */
+
+.terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+
+    color: #173d29;
+    font-size: 13px;
+
+    margin: 8px 0 22px;
+}
+
+.terms input {
+    width: 17px;
+    height: 17px;
+
+    margin-top: 2px;
+    accent-color: #174a32;
+
+    cursor: pointer;
+}
+
+.terms a {
+    color: #174a32;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* SIGNUP BUTTON */
+
+.signup-btn {
+    width: 100%;
+    height: 60px;
+
+    border: 1px solid #c4a365;
+    border-radius: 13px;
+
+    background: linear-gradient(90deg, #004225, #002f1a);
+    color: #fff9ee;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.signup-btn:hover {
+    background: linear-gradient(90deg, #19583a, #064326);
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(0,55,30,.2);
+}
+
+/* DIVIDER */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    color: #17432d;
+    margin: 20px 0;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+
+    height: 1px;
+    background: #c7ad7c;
+}
+
+/* LOGIN LINK */
+
+.login-link {
+    text-align: center;
+    color: #172c20;
+    font-size: 15px;
+}
+
+.login-link a {
+    color: #174a32;
+    font-weight: 700;
+    text-decoration: underline;
+    margin-left: 5px;
+}
+
+.login-link a:hover {
+    color: #b18a45;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: #344a3a;
+
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+/* RESPONSIVE NAVBAR */
+
+@media(max-width: 1000px) {
+
+    .navbar {
+        padding: 20px 4%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .signup-wrapper {
+        min-height: 800px;
+        grid-template-columns: 40% 60%;
+    }
+
+    .signup-content {
+        padding: 40px 35px;
+    }
+
+    .logo {
+        font-size: 32px;
+    }
+
+    .signup-content h2 {
+        font-size: 38px;
+    }
+}
+
+/* TABLET AND MOBILE */
+
+@media(max-width: 750px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+        padding: 22px 15px;
+    }
+
+    .nav-logo {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .nav-buttons a {
+        padding: 10px 17px;
+    }
+
+    .signup-wrapper {
+        width: 95%;
+        max-width: 500px;
+
+        margin: 20px auto;
+
+        grid-template-columns: 1fr;
+        min-height: auto;
+
+        border-radius: 25px;
+    }
+
+    .signup-image {
+        min-height: 300px;
+        padding: 35px 20px;
+
+        background-position: center 42%;
+    }
+
+    .image-content h1 {
+        font-size: 40px;
+    }
+
+    .image-content h2 {
+        font-size: 28px;
+    }
+
+    .image-content p {
+        font-size: 21px;
+    }
+
+    .signup-content {
+        padding: 45px 25px;
+    }
+
+    .logo {
+        font-size: 29px;
+    }
+
+    .signup-content h2 {
+        font-size: 35px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .input-box input {
+        height: 52px;
+        font-size: 14px;
+    }
+
+    .signup-btn {
+        height: 55px;
+        font-size: 18px;
+    }
+
+    .footer {
+        font-size: 11px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width: 380px) {
+
+    .subtitle {
+        letter-spacing: 4px;
+    }
+
+    .subtitle::before,
+    .subtitle::after {
+        width: 45px;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .nav-logo {
+        font-size: 19px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="index.html" class="nav-logo">
+        <i class="fa-solid fa-crown"></i>
+        ALBERTO WATCHES
+    </a>
+
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="collection.html">Collection</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#about">About</a></li>
+    </ul>
+
+    <div class="nav-buttons">
+        <a href="login.html" class="nav-login">Login</a>
+        <a href="signup.html" class="nav-signup active">Sign Up</a>
+    </div>
+
+</nav>
+
+<!-- MAIN SIGNUP WRAPPER -->
+
+<div class="signup-wrapper">
+
+    <!-- LEFT IMAGE PANEL -->
+
+    <div class="signup-image">
+
+        <div class="image-content">
+
+            <div class="crown">
+                <i class="fa-solid fa-crown"></i>
+            </div>
+
+            <h1>ALBERTO</h1>
+            <h2>WATCHES</h2>
+
+            <div class="gold-line"></div>
+
+            <p>
+                Timeless Elegance,<br>
+                Forever Yours
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIGNUP PANEL -->
+
+    <div class="signup-content">
+
+        <div class="brand-crown">
+            <i class="fa-solid fa-crown"></i>
+        </div>
+
+        <div class="logo">
+            ALBERTO WATCHES<span>.</span>
+        </div>
+
+        <p class="subtitle">ALBERTO</p>
+
+        <h2>Create Account</h2>
+
+        <p class="description">
+            Join us and discover timeless luxury watches.
+        </p>
+
+        <form id="signupForm">
+
+            <!-- FULL NAME -->
+
+            <div class="form-group">
+
+                <label for="fullName">Full Name</label>
+
+                <div class="input-box">
+
+                    <i class="fa-regular fa-user"></i>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">Email Address</label>
+
+                <div class="input-box">
+
+                    <i class="fa-regular fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- PHONE -->
+
+            <div class="form-group">
+
+                <label for="phone">Phone Number</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter your phone number"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Create your password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle"
+                        onclick="togglePassword('password', this)"
+                    >
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- CONFIRM PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="confirmPassword">Confirm Password</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm your password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle"
+                        onclick="togglePassword('confirmPassword', this)"
+                    >
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- TERMS -->
+
+            <label class="terms">
+
+                <input type="checkbox" id="terms" required>
+
+                <span>
+                    I agree to the
+                    <a href="#">Terms &amp; Conditions</a>
+                    and
+                    <a href="#">Privacy Policy</a>.
+                </span>
+
+            </label>
+
+            <!-- SIGNUP BUTTON -->
+
+            <button type="submit" class="signup-btn">
+
+                Create Account &nbsp;
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+        </form>
+
+        <!-- DIVIDER -->
+
+        <div class="divider">OR</div>
+
+        <!-- LOGIN LINK -->
+
+        <p class="login-link">
+
+            Already have an account?
+
+            <a href="login.html">Login Now</a>
+
+        </p>
+
+        <!-- FOOTER -->
+
+        <p class="footer">
+            © 2026 Alberto Watches. All rights reserved.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+/* SHOW / HIDE PASSWORD */
+
+function togglePassword(id, button) {
+
+    const password = document.getElementById(id);
+
+    if (password.type === "password") {
+
+        password.type = "text";
+        button.innerText = "Hide";
+
+    } else {
+
+        password.type = "password";
+        button.innerText = "Show";
+
+    }
+
+}
+
+/* SIGNUP FORM */
+
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const password = document.getElementById("password").value;
+
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+
+        alert("Password and Confirm Password do not match!");
+
+        return;
+
+    }
+
+    if (!document.getElementById("terms").checked) {
+
+        alert("Please accept Terms & Conditions.");
+
+        return;
+
+    }
+
+    alert("Signup UI ready! Backend registration is not connected yet.");
+
+});
+
+</script>
+
+</body>
+</html>

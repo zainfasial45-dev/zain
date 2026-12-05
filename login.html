@@ -1,0 +1,997 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login | ALBERTO WATCHES</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, #14251e, transparent 30%),
+        radial-gradient(circle at 90% 80%, #0f2218, transparent 35%),
+        #00130a;
+    color: #ffffff;
+}
+
+/* ================================
+   NAVBAR
+================================ */
+
+.navbar {
+    width: 100%;
+    min-height: 95px;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #00180d;
+    border-bottom: 1px solid rgba(201, 163, 87, 0.35);
+
+    position: relative;
+    z-index: 10;
+}
+
+/* LOGO */
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    text-decoration: none;
+    color: #c9a357;
+}
+
+.nav-logo i {
+    font-size: 30px;
+    color: #c9a357;
+}
+
+.nav-logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-logo-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.nav-logo-text span {
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: #f5e8ce;
+    margin-top: 3px;
+}
+
+/* NAV LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+
+    list-style: none;
+}
+
+.nav-links a {
+    position: relative;
+
+    color: #e5e5e5;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: 0.3s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    bottom: -8px;
+
+    width: 0;
+    height: 1px;
+
+    background: #c9a357;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #c9a357;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* AUTH BUTTONS */
+
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-login {
+    color: #f5e8ce;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.nav-login:hover {
+    color: #c9a357;
+}
+
+.nav-signup {
+    padding: 12px 22px;
+
+    background: linear-gradient(135deg, #c9a357, #a98238);
+    color: #00180d;
+
+    border: 1px solid #d9b86e;
+    border-radius: 4px;
+
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.nav-signup:hover {
+    background: #f0d28b;
+    transform: translateY(-2px);
+}
+
+/* NAVBAR RESPONSIVE */
+
+@media(max-width: 1000px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .nav-logo-text h2 {
+        font-size: 20px;
+    }
+}
+
+@media(max-width: 750px) {
+
+    .navbar {
+        padding: 22px 20px;
+
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 22px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .auth-buttons {
+        gap: 18px;
+    }
+}
+
+@media(max-width: 400px) {
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .nav-signup {
+        padding: 10px 16px;
+    }
+}
+
+/* ================================
+   LOGIN PAGE BACKGROUND
+================================ */
+
+.login-page {
+    min-height: calc(100vh - 95px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px;
+}
+
+/* MAIN LOGIN CARD */
+
+.login-wrapper {
+    width: 100%;
+    max-width: 1320px;
+    min-height: 900px;
+
+    display: grid;
+    grid-template-columns: 44% 56%;
+
+    background: #f8edda;
+    border: 2px solid #e5d2a4;
+    border-radius: 40px;
+    overflow: hidden;
+
+    box-shadow: 0 30px 80px rgba(0,0,0,.45);
+}
+
+/* LEFT WATCH IMAGE */
+
+.login-image {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(0, 32, 18, .25),
+            rgba(0, 25, 15, .15)
+        ),
+        url("./image/images\ \(2\).jfif");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    text-align: center;
+    padding: 60px 30px;
+    color: #fff9e9;
+}
+
+.image-content {
+    position: relative;
+    z-index: 2;
+    margin-top: 10px;
+}
+
+.crown {
+    color: #d4ad58;
+    font-size: 40px;
+    margin-bottom: 18px;
+}
+
+.image-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 55px;
+    letter-spacing: 7px;
+    line-height: 1.1;
+}
+
+.image-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    letter-spacing: 5px;
+    margin-top: 5px;
+}
+
+.gold-line {
+    width: 320px;
+    max-width: 100%;
+    height: 1px;
+    background: #000000;
+    margin: 25px auto;
+}
+
+.image-content p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 27px;
+    line-height: 1.4;
+    color: #f6e7c5;
+}
+
+/* LEFT DECORATION */
+
+.login-image::after {
+    content: "";
+    position: absolute;
+    left: -15%;
+    bottom: -45px;
+
+    width: 130%;
+    height: 120px;
+
+    background: #c8a24c;
+    transform: rotate(-7deg);
+    z-index: 1;
+}
+
+.login-image::before {
+    content: "";
+    position: absolute;
+    left: -15%;
+    bottom: -65px;
+
+    width: 130%;
+    height: 120px;
+
+    background: #003e24;
+    transform: rotate(-7deg);
+    z-index: 2;
+}
+
+/* RIGHT SIDE */
+
+.login-content {
+    position: relative;
+    overflow: hidden;
+
+    padding: 75px 65px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #fff8eb, #f2e1c4 100%);
+}
+
+/* DECORATION */
+
+.login-content::before {
+    content: "";
+    position: absolute;
+    top: -95px;
+    right: -140px;
+
+    width: 470px;
+    height: 230px;
+
+    background: #003c23;
+    border-radius: 0 0 0 100%;
+
+    border-bottom: 10px solid #c9a357;
+    z-index: 0;
+}
+
+.login-content::after {
+    content: "";
+    position: absolute;
+    bottom: -90px;
+    left: -100px;
+
+    width: 400px;
+    height: 180px;
+
+    background: #004027;
+    border-radius: 0 100% 0 0;
+
+    border-top: 10px solid #c9a357;
+    z-index: 0;
+}
+
+.login-content > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* LOGO */
+
+.logo {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    font-weight: 700;
+    color: #003c23;
+    margin-bottom: 15px;
+}
+
+.logo span {
+    color: #bd9445;
+}
+
+.brand-crown {
+    text-align: center;
+    color: #bd9445;
+    font-size: 40px;
+    margin-bottom: 8px;
+}
+
+.your {
+    color: #040e08;
+}
+
+.subtitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    text-align: center;
+    color: #234c35;
+    font-size: 15px;
+    letter-spacing: 7px;
+
+    margin-bottom: 45px;
+}
+
+.subtitle::before,
+.subtitle::after {
+    content: "";
+    width: 100px;
+    height: 1px;
+    background: #bd9445;
+}
+
+/* HEADING */
+
+.login-content h2 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 57px;
+    color: #003c23;
+    margin-bottom: 12px;
+}
+
+.description {
+    text-align: center;
+    color: #365c44;
+    font-size: 20px;
+    margin-bottom: 45px;
+}
+
+/* INPUTS */
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    color: #163d29;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.input-box {
+    position: relative;
+}
+
+.input-box > i {
+    position: absolute;
+    top: 50%;
+    left: 24px;
+    transform: translateY(-50%);
+
+    color: #00452a;
+    font-size: 22px;
+}
+
+.input-box input {
+    width: 100%;
+    height: 68px;
+
+    padding: 15px 65px;
+    border: 1.5px solid #c2a16a;
+    border-radius: 15px;
+
+    background: #fffaf1;
+    color: #173d29;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 19px;
+
+    outline: none;
+    transition: .3s;
+}
+
+.input-box input:focus {
+    border-color: #174a32;
+    box-shadow: 0 0 0 4px rgba(23, 74, 50, .12);
+}
+
+.input-box input::placeholder {
+    color: #898980;
+}
+
+/* SHOW PASSWORD */
+
+.toggle {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    border: none;
+    background: transparent;
+
+    color: #174a32;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+/* OPTIONS */
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin: 5px 0 30px;
+    font-size: 17px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #173d29;
+    cursor: pointer;
+}
+
+.remember input {
+    width: 19px;
+    height: 19px;
+    accent-color: #174a32;
+    cursor: pointer;
+}
+
+.options a {
+    color: #174a32;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+/* LOGIN BUTTON */
+
+.login-btn {
+    width: 100%;
+    height: 66px;
+
+    border: 1px solid #c4a365;
+    border-radius: 15px;
+
+    background: linear-gradient(90deg, #004225, #002f1a);
+    color: #fff9ee;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.login-btn:hover {
+    background: linear-gradient(90deg, #19583a, #064326);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 55, 30, .2);
+}
+
+/* OR LINE */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    color: #17432d;
+    margin: 25px 0;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #c7ad7c;
+}
+
+/* SIGNUP */
+
+.signup {
+    text-align: center;
+    color: #172c20;
+    font-size: 17px;
+}
+
+.signup a {
+    color: #174a32;
+    font-weight: 700;
+    text-decoration: underline;
+    margin-left: 5px;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: #344a3a;
+    font-size: 14px;
+    margin-top: 50px;
+}
+
+/* HOVER LINKS */
+
+.options a:hover,
+.signup a:hover {
+    color: #b18a45;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+
+    .login-wrapper {
+        min-height: 750px;
+        grid-template-columns: 40% 60%;
+    }
+
+    .login-content {
+        padding: 50px 35px;
+    }
+
+    .logo {
+        font-size: 34px;
+    }
+
+    .login-content h2 {
+        font-size: 42px;
+    }
+
+    .description {
+        font-size: 16px;
+    }
+}
+
+@media(max-width: 750px) {
+
+    .login-page {
+        padding: 15px;
+    }
+
+    .login-wrapper {
+        max-width: 500px;
+        grid-template-columns: 1fr;
+        min-height: auto;
+        border-radius: 25px;
+    }
+
+    .login-image {
+        min-height: 350px;
+        padding: 40px 20px;
+    }
+
+    .image-content h1 {
+        font-size: 40px;
+    }
+
+    .image-content h2 {
+        font-size: 28px;
+    }
+
+    .image-content p {
+        font-size: 21px;
+    }
+
+    .login-content {
+        padding: 55px 30px;
+    }
+
+    .logo {
+        font-size: 30px;
+    }
+
+    .login-content h2 {
+        font-size: 38px;
+    }
+
+    .description {
+        font-size: 15px;
+        margin-bottom: 30px;
+    }
+
+    .input-box input {
+        height: 58px;
+        font-size: 15px;
+    }
+
+    .options {
+        font-size: 13px;
+    }
+
+    .login-btn {
+        height: 58px;
+        font-size: 19px;
+    }
+
+    .signup {
+        font-size: 14px;
+    }
+
+    .footer {
+        font-size: 11px;
+        margin-top: 35px;
+    }
+}
+
+@media(max-width: 380px) {
+
+    .options {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .subtitle {
+        letter-spacing: 4px;
+    }
+
+    .subtitle::before,
+    .subtitle::after {
+        width: 45px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================================
+     NAVBAR
+================================ -->
+
+<header class="navbar">
+
+    <a href="index.html" class="nav-logo">
+
+        <i class="fa-solid fa-crown"></i>
+
+        <div class="nav-logo-text">
+            <h2>ALBERTO</h2>
+            <span>WATCHES</span>
+        </div>
+
+    </a>
+
+    <nav>
+        <ul class="nav-links">
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="collection.html">Collection</a>
+            </li>
+
+            <li>
+                <a href="index.html#services">Services</a>
+            </li>
+
+            <li>
+                <a href="index.html#about">About</a>
+            </li>
+
+        </ul>
+    </nav>
+
+    <div class="auth-buttons">
+
+        <a href="login.html" class="nav-login active">
+            Login
+        </a>
+
+        <a href="signup.html" class="nav-signup">
+            Sign Up
+        </a>
+
+    </div>
+
+</header>
+
+<!-- ================================
+     LOGIN PAGE
+================================ -->
+
+<main class="login-page">
+
+<div class="login-wrapper">
+
+    <!-- LEFT WATCH PANEL -->
+
+    <div class="login-image">
+
+        <div class="image-content">
+
+            <div class="crown">
+                <i class="fa-solid fa-crown"></i>
+            </div>
+
+            <h1>ALBERTO</h1>
+            <h2>WATCHES</h2>
+
+            <div class="gold-line"></div>
+
+            <p class="your">
+                Timeless Elegance,<br>
+                Forever Yours
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT LOGIN PANEL -->
+
+    <div class="login-content">
+
+        <div class="brand-crown">
+            <i class="fa-solid fa-crown"></i>
+        </div>
+
+        <div class="logo">
+            ALBERTO WATCHES<span>.</span>
+        </div>
+
+        <p class="subtitle">ALBERTO</p>
+
+        <h2>Welcome Back!</h2>
+
+        <p class="description">
+            Login to explore our premium watches collection.
+        </p>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+
+                <label for="email">Email Address</label>
+
+                <div class="input-box">
+
+                    <i class="fa-regular fa-envelope"></i>
+
+                    <input type="email"
+                           id="email"
+                           placeholder="Enter your email"
+                           required>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input type="password"
+                           id="password"
+                           placeholder="Enter your password"
+                           required>
+
+                    <button type="button"
+                            class="toggle"
+                            onclick="togglePassword()">
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="options">
+
+                <label class="remember">
+                    <input type="checkbox">
+                    Remember me
+                </label>
+
+                <a href="#">Forgot Password?</a>
+
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login to Account &nbsp;
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <div class="divider">OR</div>
+
+        <p class="signup">
+            Don't have an account?
+            <a href="signup.html">Create Account</a>
+        </p>
+
+        <p class="footer">
+            © 2026 Alberto Watches. All rights reserved.
+        </p>
+
+    </div>
+
+</div>
+
+</main>
+
+<script>
+
+/* SHOW / HIDE PASSWORD */
+
+function togglePassword() {
+
+    const password = document.getElementById("password");
+    const button = document.querySelector(".toggle");
+
+    if (password.type === "password") {
+
+        password.type = "text";
+        button.innerText = "Hide";
+
+    } else {
+
+        password.type = "password";
+        button.innerText = "Show";
+
+    }
+
+}
+
+/* LOGIN FORM */
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    alert("Login UI ready! Backend authentication is not connected yet.");
+
+});
+
+</script>
+
+</body>
+</html>
